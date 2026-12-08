@@ -143,21 +143,23 @@ export default function Page() {
         <BlurFade delay={BLUR_FADE_DELAY * 10}>
           <SectionHeading>Projects</SectionHeading>
           <p className="mt-2 text-sm text-muted-foreground">
-            A few things I&apos;ve built outside of work, from frontend apps to full-stack stores.
+            Personal projects I&apos;ve built outside of work, focused on reliability, latency and scale.
           </p>
         </BlurFade>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {DATA.projects.map((project, id) => (
-            <BlurFade key={project.title} delay={BLUR_FADE_DELAY * 11 + id * 0.05}>
+            <BlurFade
+              key={project.title}
+              className="h-full"
+              delay={BLUR_FADE_DELAY * 11 + id * 0.05}
+            >
               <ProjectCard
                 href={project.href}
                 title={project.title}
+                subtitle={project.subtitle}
                 description={project.description}
-                dates={project.dates}
                 tags={project.technologies}
                 image={project.image}
-                video={project.video}
-                links={project.links}
               />
             </BlurFade>
           ))}

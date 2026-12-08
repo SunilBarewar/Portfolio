@@ -223,107 +223,78 @@ I enjoy solving engineering problems, whether it's designing backend systems, op
   ],
   projects: [
     {
-      title: "Cook Hub",
-      href: "https://cook-io-react.vercel.app/",
-      dates: "June 2023 - August 2023",
-      active: true,
+      title: "HookRelay",
+      image: "/projects/hookrelay.png",
+      subtitle: "Reliable webhook delivery infrastructure",
+      href: "https://github.com/SunilBarewar/HookRelay",
       description:
-        "Cook Hub is a recipe exploring application built with React.js and Typescript. It allows users to search for recipes, view details, and save their favorite recipes. The application uses the Edamam API to fetch recipe data and provides a clean and modern user interface.",
+        "A multi-tenant webhook delivery platform that lets applications register endpoints, publish events, and reliably deliver webhooks to external services. Focused on the hard parts of reliable delivery: **asynchronous processing**, **HMAC request signing**, **retries with exponential backoff**, and **Dead Letter Queue** handling.",
+      technologies: ["Node.js", "TypeScript", "Fastify"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/SunilBarewar/HookRelay",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+    },
+    {
+      title: "Flagkit",
+      image: "/projects/flagkit.png",
+      subtitle: "Feature flag management infrastructure",
+      href: "https://github.com/SunilBarewar/flagkit",
+      description:
+        "A feature flag platform that lets applications manage and evaluate flags dynamically, without redeploying. Built for **low-latency evaluation** with **multi-level caching** (in-memory LRU in front of Redis), plus **API-key authentication** and cache tuning to cut unnecessary backend lookups.",
+      technologies: ["Node.js", "TypeScript", "Redis"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/SunilBarewar/flagkit",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+    },
+    {
+      title: "Ingestly",
+      image: "/projects/ingestly.png",
+      subtitle: "High-throughput event analytics platform",
+      href: "https://github.com/SunilBarewar/Ingestly",
+      description:
+        "An event analytics pipeline built for volume. A **Fastify API ingests events into Kafka**, a worker **batches them into ClickHouse**, and a React dashboard shows **live stats**. Organized as a TypeScript monorepo with Postgres, Zod validation and Docker.",
       technologies: [
-        "React.js",
-        "Typescript",
-        "Context API",
-        "HTML",
-        "CSS",
-        "JavaScript",
+        "TypeScript",
+        "Fastify",
+        "Kafka",
+        "ClickHouse",
+        "PostgreSQL",
+        "React",
+        "Zod",
+        "Docker",
       ],
       links: [
         {
-          type: "Website",
-          href: "https://cook-io-react.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
           type: "Source",
-          href: "https://github.com/SunilBarewar/cook-io-react",
+          href: "https://github.com/SunilBarewar/Ingestly",
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/project_cookhub.png",
-      video: "",
     },
     {
-      title: "Movie Flix",
-      href: "https://movieflix2.netlify.app/",
-      dates: "April 2023 - May 2023",
-      active: true,
+      title: "VidStack",
+      image: "/projects/vidstack.png",
+      subtitle: "Video processing and streaming infrastructure",
+      href: "https://github.com/SunilBarewar/Vidstack",
       description:
-        "Movie Flix is a movie discovery application built with Pure HTML, CSS and Javascript. It allows users to search there favorite movies and explore the statics of movie",
-      technologies: ["HTML", "CSS", "JavaScript"],
+        "A video platform that handles uploads, asynchronous transcoding and adaptive streaming. An **async pipeline of FFmpeg workers** transcodes uploads into **HLS**, enabling segmented delivery and secure playback through a **CDN**.",
+      technologies: ["Node.js", "TypeScript", "FFmpeg", "AWS S3", "HLS", "CDN"],
       links: [
         {
-          type: "Website",
-          href: "https://movieflix2.netlify.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
           type: "Source",
-          href: "https://github.com/SunilBarewar/Tvflix",
+          href: "https://github.com/SunilBarewar/Vidstack",
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/project_movieflix.png",
-      video: "",
     },
-    {
-      title: "Exclusive",
-      href: "https://e-commerce-frontend-iota-nine.vercel.app/",
-      dates: "Nov 2023 - Dec 2023",
-      active: true,
-      description:
-        "Exclusive is a e-commerce application with the features of a modern online store. It allows users to browse products, add them to their cart, and securely checkout using Stripe. The application is built with a focus on performance and user experience.",
-      technologies: [
-        "React.js",
-        "Node.js",
-        "Express.js",
-        "Chakra UI",
-        "Typescript",
-        "MongoDB",
-        "TailwindCSS",
-        "Stripe",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://e-commerce-frontend-iota-nine.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/SunilBarewar?tab=repositories&q=ecommerce&type=&language=&sort=",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/project_ecom.png",
-      video: "",
-    },
-    {
-      title: "PixStock",
-      href: "https://picsstock.netlify.app/",
-      dates: "Jan 2023 - Feb 2024",
-      active: true,
-      description:
-        "PixStock is a Platform to explore and find high quality videos and photos.",
-      technologies: ["HTML", "CSS", "JavaScript"],
-      links: [
-        {
-          type: "Website",
-          href: "https://picsstock.netlify.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "/project_picstock.png",
-      video: "",
-    },
+
   ],
 } as const;
