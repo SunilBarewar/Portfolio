@@ -9,7 +9,7 @@ export const DATA = {
   name: "Sunil Barewar",
   initials: "SB",
   url: RESUME_URL,
-  location: "",
+  location: "Remote",
   locationLink: "",
   role: "Full Stack Engineer",
   description:
@@ -17,7 +17,7 @@ export const DATA = {
   highlights: [
     { value: "90%", label: "faster API responses after database indexing" },
     { value: "10k/s", label: "requests through a serverless tracking pipeline" },
-    { value: "10+", label: "AI agents orchestrated in production" },
+    { value: "15+", label: "AI agents orchestrated in production" },
     { value: "$600", label: "saved per month in infrastructure cost" },
   ],
   summary: `
@@ -40,7 +40,6 @@ I enjoy solving engineering problems, whether it's designing backend systems, op
         "Next.js",
         "Tailwind CSS",
         "Redux",
-        "React Router",
         "Shadcn UI",
         "React Native",
       ],
@@ -118,18 +117,18 @@ I enjoy solving engineering problems, whether it's designing backend systems, op
     {
       company: "Byldd",
       href: "https://byldd.com",
-      location: "New York, NY (Remote)",
+      location: "Remote, India",
       title: "Full Stack Engineer",
       badges: [],
       logoUrl: "/byldd-icon.ico",
       start: "August 2025",
       end: "Present",
       description:
-        "Byldd is a product studio that helps founders build and launch their MVPs. I was responsible for building and maintaining the backend and frontend infrastructure for various startups and the company's internal boilerplate.",
+        "A product studio that helps founders build and launch their MVPs.",
       achievements: [
         "- Contributed to the **Virtual Concierge** module to coordinate **AI-assisted** end-to-end event planning and booking between hosts and venues via email and in-app messaging",
         "- Built an AI chat system with **Retrieval-Augmented Generation (RAG)** and real-time streaming, enabling context-aware document interactions with highly responsive performance.",
-        "- Contributed to the inbound email pipeline using **SES, SNS, Lambda** and orchestrated **5+ AI agents** in a structured pipeline to parse, analyze, and respond to venue emails with human escalation when needed",
+        "- Contributed to the inbound email pipeline using **SES, SNS, Lambda** and orchestrated **15+ AI agents** in a structured pipeline to parse, analyze, and respond to venue emails with human escalation when needed",
         "- Developed end-to-end payment pipelines using **Stripe Connect & Checkout**, automating complex marketplace splits, platform fees, and refund processing.",
         "- Designed and developed the development of the company-wide **Backend and Frontend Boilerplate**, defining the architectural patterns and best practices adopted across all new client projects and reducing the development time by 15%",
         "- Designed a scalable referral and rewards system with automated invite loops, driving a **10% increase** in organic user acquisition.",
@@ -141,7 +140,7 @@ I enjoy solving engineering problems, whether it's designing backend systems, op
       company: "Sharpener Tech",
       href: "https://sharpener.tech",
       badges: [],
-      location: "Bangalore",
+      location: "Bangalore, India",
       title: "Software Development Engineer",
       logoUrl: "/sharpenerLogo.webp",
       start: "August 2024",
@@ -163,7 +162,7 @@ I enjoy solving engineering problems, whether it's designing backend systems, op
       company: "Sharpener Tech",
       badges: [],
       href: "https://sharpener.tech",
-      location: "Remote",
+      location: "Remote, India",
       title: "Software Development Intern",
       logoUrl: "/sharpenerLogo.webp",
       start: "January 2024",
@@ -229,7 +228,7 @@ I enjoy solving engineering problems, whether it's designing backend systems, op
       href: "https://github.com/SunilBarewar/HookRelay",
       description:
         "A multi-tenant webhook delivery platform that lets applications register endpoints, publish events, and reliably deliver webhooks to external services. Focused on the hard parts of reliable delivery: **asynchronous processing**, **HMAC request signing**, **retries with exponential backoff**, and **Dead Letter Queue** handling.",
-      technologies: ["Node.js", "TypeScript", "Fastify"],
+      technologies: ["Node.js", "TypeScript", "BullMQ", "Fastify"],
       links: [
         {
           type: "Source",
@@ -245,7 +244,7 @@ I enjoy solving engineering problems, whether it's designing backend systems, op
       href: "https://github.com/SunilBarewar/flagkit",
       description:
         "A feature flag platform that lets applications manage and evaluate flags dynamically, without redeploying. Built for **low-latency evaluation** with **multi-level caching** (in-memory LRU in front of Redis), plus **API-key authentication** and cache tuning to cut unnecessary backend lookups.",
-      technologies: ["Node.js", "TypeScript", "Redis"],
+      technologies: ["Node.js", "Caching", "Redis", "API Key"],
       links: [
         {
           type: "Source",
