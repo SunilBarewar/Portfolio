@@ -2,6 +2,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
+import { WorkAccordion } from "@/components/work-accordion";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
@@ -33,7 +34,7 @@ export default function Page() {
               yOffset={8}
               text={DATA.name}
             />
-            <BlurFade delay={BLUR_FADE_DELAY * 2}>
+            {/* <BlurFade delay={BLUR_FADE_DELAY * 2}>
               <Link
                 href={currentJob.href}
                 target="_blank"
@@ -48,7 +49,7 @@ export default function Page() {
                   {DATA.role} at <span className="font-medium">{currentJob.company}</span>
                 </span>
               </Link>
-            </BlurFade>
+            </BlurFade> */}
             <BlurFade delay={BLUR_FADE_DELAY * 3}>
               <p className="max-w-[520px] text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {DATA.description}
@@ -116,27 +117,41 @@ export default function Page() {
         </BlurFade>
       </section>
 
+      <section id="skills" className="space-y-4">
+        <BlurFade delay={BLUR_FADE_DELAY * 7}>
+          <SectionHeading>Skills</SectionHeading>
+        </BlurFade>
+        <dl className="divide-y">
+          {DATA.skills.map((group, groupId) => (
+            <BlurFade key={group.title} delay={BLUR_FADE_DELAY * 8 + groupId * 0.04}>
+              <div className="grid gap-2 py-3 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-4">
+                <dt className="pt-0.5 text-sm font-medium text-muted-foreground">
+                  {group.title}
+                </dt>
+                <dd className="flex flex-wrap gap-1.5">
+                  {group.items.map((skill) => (
+                    <Badge
+                      key={skill}
+                      variant="secondary"
+                      className="rounded-full px-2.5 py-0.5 text-xs font-normal"
+                    >
+                      {skill}
+                    </Badge>
+                  ))}
+                </dd>
+              </div>
+            </BlurFade>
+          ))}
+        </dl>
+      </section>
+
       <section id="work" className="space-y-4">
         <BlurFade delay={BLUR_FADE_DELAY * 8}>
           <SectionHeading>Work Experience</SectionHeading>
         </BlurFade>
-        <div className="space-y-2">
-          {DATA.work.map((work, id) => (
-            <BlurFade key={`${work.company}-${work.title}`} delay={BLUR_FADE_DELAY * 9 + id * 0.05}>
-              <ResumeCard
-                logoUrl={work.logoUrl}
-                altText={work.company}
-                title={work.company}
-                subtitle={work.title}
-                href={work.href}
-                badges={work.badges}
-                period={`${work.start} – ${work.end ?? "Present"}`}
-                description={work.description}
-                achievements={work.achievements}
-              />
-            </BlurFade>
-          ))}
-        </div>
+        <BlurFade delay={BLUR_FADE_DELAY * 9}>
+          <WorkAccordion jobs={DATA.work} />
+        </BlurFade>
       </section>
 
       <section id="projects" className="space-y-4">
@@ -164,34 +179,6 @@ export default function Page() {
             </BlurFade>
           ))}
         </div>
-      </section>
-
-      <section id="skills" className="space-y-4">
-        <BlurFade delay={BLUR_FADE_DELAY * 12}>
-          <SectionHeading>Skills</SectionHeading>
-        </BlurFade>
-        <dl className="divide-y">
-          {DATA.skills.map((group, groupId) => (
-            <BlurFade key={group.title} delay={BLUR_FADE_DELAY * 13 + groupId * 0.04}>
-              <div className="grid gap-2 py-3 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-4">
-                <dt className="pt-0.5 text-sm font-medium text-muted-foreground">
-                  {group.title}
-                </dt>
-                <dd className="flex flex-wrap gap-1.5">
-                  {group.items.map((skill) => (
-                    <Badge
-                      key={skill}
-                      variant="secondary"
-                      className="rounded-full px-2.5 py-0.5 text-xs font-normal"
-                    >
-                      {skill}
-                    </Badge>
-                  ))}
-                </dd>
-              </div>
-            </BlurFade>
-          ))}
-        </dl>
       </section>
 
       <section id="education" className="space-y-4">
