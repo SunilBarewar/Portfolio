@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
 
-const MAX_TAGS = 4;
-
 interface Props {
   title: string;
   subtitle?: string;
@@ -26,9 +24,6 @@ export function ProjectCard({
   image,
   className,
 }: Props) {
-  const shownTags = tags.slice(0, MAX_TAGS);
-  const extraTags = tags.length - shownTags.length;
-
   return (
     <Link
       href={href}
@@ -71,14 +66,14 @@ export function ProjectCard({
           />
         </div>
 
-        <div className="mt-3 line-clamp-3 text-pretty text-[13px] leading-relaxed text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground/90">
+        <div className="mt-3 text-pretty text-[13px] leading-relaxed text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground/90">
           <Markdown components={{ p: ({ children }) => <>{children}</> }}>
             {description}
           </Markdown>
         </div>
 
         <ul className="mt-auto flex flex-wrap gap-1 pt-4" aria-label="Tech stack">
-          {shownTags.map((tag) => (
+          {tags.map((tag) => (
             <li
               key={tag}
               className="rounded-md border bg-muted/50 px-1.5 py-0.5 text-[11px] text-muted-foreground"
@@ -86,11 +81,6 @@ export function ProjectCard({
               {tag}
             </li>
           ))}
-          {extraTags > 0 && (
-            <li className="rounded-md px-1.5 py-0.5 text-[11px] text-muted-foreground">
-              +{extraTags}
-            </li>
-          )}
         </ul>
       </div>
     </Link>
