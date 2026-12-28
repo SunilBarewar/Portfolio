@@ -2,13 +2,13 @@
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
-import { ChevronRightIcon } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import Markdown from "react-markdown";
+
+const PREVIEW_COUNT = 3;
 
 interface ResumeCardProps {
   logoUrl: string;
@@ -21,6 +21,7 @@ interface ResumeCardProps {
   description?: string;
   achievements?: readonly string[];
 }
+
 export const ResumeCard = ({
   logoUrl,
   altText,
@@ -34,93 +35,81 @@ export const ResumeCard = ({
 }: ResumeCardProps) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-    if (description) {
-      e.preventDefault();
-      setIsExpanded(!isExpanded);
-    }
-  };
+  const items = achievements ?? [];
+  const hiddenCount = items.length - PREVIEW_COUNT;
+  const visibleItems = isExpanded ? items : items.slice(0, PREVIEW_COUNT);
 
   return (
-    <Link
-      href={href || "#"}
-      className="block cursor-pointer"
-      onClick={handleClick}
-    >
-      <Card className="flex">
-        <div className="flex-none">
-          <Avatar className="border size-12 m-auto bg-muted-background dark:bg-foreground">
-            <AvatarImage
-              src={logoUrl}
-              alt={altText}
-              className="object-contain"
-            />
-            <AvatarFallback>{altText[0]}</AvatarFallback>
-          </Avatar>
-        </div>
-        <div className="flex-grow ml-4 items-center flex-col group">
-          <CardHeader>
-            <div className="flex items-center justify-between gap-x-2 text-base">
-              <h3 className="inline-flex items-center justify-center font-semibold leading-none text-xs sm:text-sm">
-                {title}
-                {badges && (
-                  <span className="inline-flex gap-x-1">
-                    {badges.map((badge, index) => (
-                      <Badge
-                        variant="secondary"
-                        className="align-middle text-xs"
-                        key={index}
-                      >
-                        {badge}
-                      </Badge>
-                    ))}
-                  </span>
-                )}
-                <ChevronRightIcon
-                  className={cn(
-                    "size-4 translate-x-0 transform opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100",
-                    isExpanded ? "rotate-90" : "rotate-0"
-                  )}
-                />
-              </h3>
-              <div className="text-xs sm:text-sm tabular-nums text-muted-foreground text-right">
-                {period}
-              </div>
-            </div>
-            {subtitle && <div className="font-sans text-xs">{subtitle}</div>}
-          </CardHeader>
-          {description && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{
-                opacity: isExpanded ? 1 : 0,
+    <div className="group -mx-3 flex gap-4 rounded-xl p-3 transition-colors hover:bg-muted/50">
+      <Avatar className="size-11 shrink-0 border bg-white">
+        <AvatarImage src={logoUrl} alt={altText} className="object-contain p-1" />
+        <AvatarFallback>{altText[0]}</AvatarFallback>
+      </Avatar>
 
-                height: isExpanded ? "auto" : 0,
-              }}
-              transition={{
-                duration: 0.7,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-2 text-xs sm:text-sm"
-            >
-              {description}
-            </motion.div>
-          )}
-          <div className="flex flex-col gap-1 pt-2">
-            {achievements?.map((text, idx) => (
-              <Markdown
-                className={
-                  "prose max-w-full text-pretty font-sans text-sm dark:prose-invert [&_:where(li):not(:where(.not-prose,.not-prose_*))]:mt-1 [&_:where(li):not(:where(.not-prose,.not-prose_*))]:mb-0.5 [&_:where(strong)]:text-black"
-                }
-                
-                key={idx}
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+          <h3 className="inline-flex items-center gap-2 text-sm font-semibold leading-tight sm:text-base">
+            {href ? (
+              <Link
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 underline-offset-4 hover:underline"
               >
-                {text}
-              </Markdown>
+                {title}
+                <ArrowUpRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-60" />
+              </Link>
+            ) : (
+              title
+            )}
+            {badges?.map((badge) => (
+              <Badge variant="secondary" className="text-xs font-normal" key={badge}>
+                {badge}
+              </Badge>
             ))}
-          </div>
+          </h3>
+          <span className="whitespace-nowrap text-xs tabular-nums text-muted-foreground">
+            {period}
+          </span>
         </div>
-      </Card>
-    </Link>
+
+        {subtitle && <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>}
+
+        {description && (
+          <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">
+            {description}
+          </p>
+        )}
+
+        {visibleItems.length > 0 && (
+          <ul className="mt-3 space-y-2">
+            {visibleItems.map((text) => (
+              <li
+                key={text}
+                className="relative pl-4 text-pretty text-sm leading-relaxed text-foreground/80 before:absolute before:left-0 before:top-[0.6em] before:size-1.5 before:rounded-full before:bg-muted-foreground/40 [&_strong]:font-semibold [&_strong]:text-foreground"
+              >
+                <Markdown components={{ p: ({ children }) => <>{children}</> }}>
+                  {text.replace(/^-\s*/, "")}
+                </Markdown>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {hiddenCount > 0 && (
+          <button
+            type="button"
+            onClick={() => setIsExpanded((v) => !v)}
+            aria-expanded={isExpanded}
+            className="mt-2 inline-flex items-center gap-1 rounded-md text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {isExpanded ? "Show less" : `Show ${hiddenCount} more`}
+            <ChevronDown
+              className={cn("size-3.5 transition-transform", isExpanded && "rotate-180")}
+            />
+          </button>
+        )}
+      </div>
+    </div>
   );
 };
